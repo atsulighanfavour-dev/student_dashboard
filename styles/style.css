@@ -60,3 +60,19 @@ main {
     font-weight: bold;
     color: #2563eb;
 }
+
+
+/* Responsive dashboard layout */
+@media (max-width: 768px) {
+    .statistics {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    header {
+        padding: 20px;
+    }
+}
