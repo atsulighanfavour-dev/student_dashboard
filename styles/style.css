@@ -102,6 +102,36 @@ main {
     cursor: pointer;
 }
 
+/* student records section */
+.student-records {
+    background-color: white;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.student-records h2 {
+    margin-bottom: 20px;
+}
+
+.student-card {
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.student-card h3 {
+    margin-bottom: 12px;
+    color: #2563eb;
+}
+
+.student-card p {
+    margin-bottom: 8px;
+    color: #475569;
+}
+
 
 /* Responsive dashboard layout */
 @media (max-width: 768px) {
