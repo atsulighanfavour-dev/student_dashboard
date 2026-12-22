@@ -640,18 +640,238 @@ By completing the first 12 stages, the developer practised:
 
 ## DAY 31 — STUDENT REGISTRATION INTERFACE
 
-The next development phase will introduce:
-
-1. Student registration form.
-2. Student full-name input.
-3. Registration number input.
-4. Department selection.
-5. Academic level selection.
-6. Form validation.
-7. JavaScript form handling.
-
 The objective is to move from a static dashboard interface toward an interactive student management application.
 
+### 1. Day 31 Learning Objectives
+
+The objectives for Day 31 were to:
+
+1. Understand HTML forms and input elements.
+2. Build a student registration interface.
+3. Style form elements using CSS.
+4. Handle form submission using JavaScript.
+5. Collect student information from HTML inputs.
+6. Create JavaScript objects representing student records.
+7. Display student records dynamically.
+8. Manage multiple student records using arrays.
+
+### 2. HTML Form Development
+
+A registration form was created with the following fields:
+
+- Full Name
+- Registration Number
+- Department
+- Academic Level
+
+A submit button was added to initiate registration.
+
+**Important HTML elements learned:**
+
+| Element | Purpose |
+|---|---|
+| `<form>` | Groups fields for submission |
+| `<input>` | Collects user information |
+| `<label>` | Describes an input field |
+| `<select>` | Creates a dropdown menu |
+| `<option>` | Defines dropdown choices |
+| `<button>` | Provides an action |
+
+### 3. CSS Form Styling
+
+The registration interface was styled to match the existing dashboard.
+
+CSS concepts practised:
+
+- Background colours
+- Padding and margins
+- Borders and border radius
+- Box shadows
+- Input field styling
+- Button styling
+- CSS class selectors
+
+The Registered Students section and individual student cards were also styled.
+
+### 4. JavaScript Form Submission
+
+The form was connected to JavaScript using DOM selection and event listeners.
+
+```javascript
+const studentForm = document.getElementById("studentForm");
+
+studentForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    console.log("Form submitted successfully!");
+});
+```
+
+**Key concept:** `event.preventDefault()` prevents the browser's default form submission behaviour, including the page refresh in this implementation.
+
+### 5. Collecting Student Information
+
+JavaScript variables were created to select the four form controls.
+
+```javascript
+const fullNameInput = document.getElementById("fullName");
+const registrationNumberInput = document.getElementById("registrationNumber");
+const departmentInput = document.getElementById("department");
+const academicLevelInput = document.getElementById("academicLevel");
+```
+
+The `.value` property was used to retrieve information entered or selected by users.
+
+### 6. Creating Student Objects
+
+A JavaScript object was created to represent each student.
+
+```javascript
+const student = {
+    fullName: fullNameInput.value,
+    registrationNumber: registrationNumberInput.value,
+    department: departmentInput.value,
+    academicLevel: academicLevelInput.value
+};
+```
+
+**Technical concepts:**
+- Object literals
+- Properties
+- Key-value pairs
+- Data modelling
+
+### 7. Dynamic UI Rendering
+
+A Registered Students section was created in HTML.
+
+JavaScript accessed the section through:
+
+```javascript
+const studentList = document.getElementById("studentList");
+```
+
+The student's information was displayed dynamically using `innerHTML` and template literals.
+
+```javascript
+studentList.innerHTML = `
+    <div class="student-card">
+        <h3>${student.fullName}</h3>
+        <p>Registration Number: ${student.registrationNumber}</p>
+        <p>Department: ${student.department}</p>
+        <p>Academic Level: ${student.academicLevel}</p>
+    </div>
+`;
+```
+
+### 8. Managing Multiple Student Records
+
+A JavaScript array was introduced:
+
+```javascript
+let students = [];
+```
+
+Each new student object was added using:
+
+```javascript
+students.push(student);
+```
+
+The `.map()` method generated a card for every student, while `.join("")` combined the generated HTML strings.
+
+```javascript
+studentList.innerHTML = students.map(function(student) {
+    return `
+        <div class="student-card">
+            <h3>${student.fullName}</h3>
+            <p>Registration Number: ${student.registrationNumber}</p>
+            <p>Department: ${student.department}</p>
+            <p>Academic Level: ${student.academicLevel}</p>
+        </div>
+    `;
+}).join("");
+```
+
+This resolved the earlier problem where registering a new student replaced the previous student's card.
+
+### 9. Resetting the Registration Form
+
+The following method was introduced:
+
+```javascript
+studentForm.reset();
+```
+
+It clears the form fields after submission while preserving the student objects in the array and their displayed cards.
+
+### 10. Practical Testing and Results
+
+Three fictional student records were registered during the final test.
+
+| Test | Expected result | Actual result |
+|---|---|---|
+| Submit student details | Student record created | Passed |
+| Display student information | Student card appears | Passed |
+| Register multiple students | All cards remain visible | Passed |
+| Reset registration form | Fields clear automatically | Passed |
+| Maintain array records | Three objects appear in array | Passed |
+| Prevent page refresh | Page remains in place | Passed |
+
+**Overall testing result: Successful.**
+
+### 11. Technical Knowledge Acquired
+
+By completing Day 31, the following concepts were practised:
+
+1. HTML form structure
+2. DOM element selection
+3. JavaScript variables
+4. Event listeners
+5. Event handling
+6. `event.preventDefault()`
+7. Input value retrieval
+8. JavaScript objects
+9. JavaScript arrays
+10. Array `.push()`
+11. Array `.map()`
+12. `.join()`
+13. DOM manipulation using `innerHTML`
+14. JavaScript template literals
+15. Form resetting
+
+### 12. Current Project Limitations
+
+Although the registration interface works, two important limitations remain:
+
+- **No permanent storage:** Student records currently exist only in the JavaScript array. Refreshing the page clears them.
+- **No form validation:** The application does not yet properly prevent incomplete or invalid submissions.
+
+These will be addressed in subsequent learning stages.
+
+### 13. Day 31 Completion Summary
+
+The SDU Student Dashboard now has a functional student registration interface.
+
+Users can enter student information, submit the form, and see multiple student records displayed dynamically.
+
+The project has progressed from a static dashboard into an interactive frontend application.
+
+**Day 31 Status: COMPLETED**
+
+### 14. Next Learning Milestone
+
+**Day 32 — Form Validation and Submission**
+
+Planned topics:
+- Required fields
+- Input validation
+- Empty-field detection
+- Registration number validation
+- Error messages
+- Successful submission feedback
+
+**Development principle:** Plan → Code → Test → Document → Commit → Push → Verify.
 ---
 
 **Development Record:** Day 30 completed.  
