@@ -5,6 +5,8 @@ const departmentInput = document.getElementById("department");
 const academicLevelInput = document.getElementById("academicLevel");
 const studentList = document.getElementById("studentList");
 
+let students = [];
+
 studentForm.addEventListener("submit", function(event) {
     event.preventDefault();
     
@@ -15,9 +17,11 @@ studentForm.addEventListener("submit", function(event) {
         academicLevel: academicLevelInput.value
     };
 
+    students.push(student);
     console.log(student);
 
-    studentList.innerHTML = `
+    studentList.innerHTML = students.map(function(student) {
+    return `
         <div class="student-card">
             <h3>${student.fullName}</h3>
             <p>Registration Number: ${student.registrationNumber}</p>
@@ -25,7 +29,11 @@ studentForm.addEventListener("submit", function(event) {
             <p>Academic Level: ${student.academicLevel}</p>
         </div>
     `;
+    }).join("");
+    studentForm.reset();
     console.log("Form submitted successfully!");
 });
+
+
 
 
