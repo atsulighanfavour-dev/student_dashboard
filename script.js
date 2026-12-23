@@ -41,10 +41,10 @@ studentForm.addEventListener("submit", function(event) {
         return;
     }
 
-    const registrationPattern = /^SDU\/\d{2}\/\d{6}$/;
+    const registrationPattern = /^FOC\/\d{2}\/\d{6}$/;
 
     if (!registrationPattern.test(registrationNumberInput.value.trim())) {
-        alert("Please enter a valid registration number (e.g. SDU/26/000021).");
+        alert("Please enter a valid registration number (e.g. FOC/26/000021).");
         return;
     }
 
