@@ -871,8 +871,106 @@ Planned topics:
 - Error messages
 - Successful submission feedback
 
+
+## Day 32: Form Validation
+
+### Objective
+Implement Form validation to ensure students provide valid data during registration.
+
+### Concepts Learned
+- JavaScript Regular Expressions (Regex).
+- `.test()` method.
+- Conditional statements.
+- Form validation.
+- Using `return` to prevent invalid submissions.
+
+### Implementation
+Created a validation process that checks whether the entered data matches the required format and summited no input is ommited.
+
+### Validation Results
+- Valid registration numbers were accepted.
+- Invalid registration numbers were rejected.
+- Invalid submissions were prevented.
+
+### Outcome
+Successfully implemented and tested phone number validation in the Student Dashboard.
+
+---
+
+## Day 33: Email Feature And Validation
+
+### Objective
+Implement email feature And validation to ensure students provide properly formatted email addresses before registration.
+
+### Concepts Learned
+- HTML Form, Label and input
+- JavaScript Regular Expressions.
+- Creating reusable validation functions.
+- `.test()` method.
+- Boolean values (`true` and `false`).
+- Input validation.
+- `trim()` for removing unnecessary whitespace.
+- Conditional statements and error handling.
+
+### Implementation
+
+Created a reusable email validation function:
+
+```javascript
+function isValidEmail(email) {
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    return emailPattern.test(email);
+}
+```
+
+Connected the email input to JavaScript:
+
+```javascript
+const emailInput = document.getElementById("email");
+```
+
+Integrated email validation into the form submission process:
+
+```javascript
+if (!isValidEmail(emailInput.value.trim())) {
+    alert("Please enter a valid email address.");
+    return;
+}
+```
+
+### Validation Results
+
+| Test Case | Expected Result | Status |
+|---|---|---|
+| favour@gmail.com | Accepted | Passed |
+| favourgmail.com | Rejected | Passed |
+| favour@ | Rejected | Passed |
+| @gmail.com | Rejected | Passed |
+| Empty email | Rejected | Passed |
+
+### Outcome
+Successfully integrated email validation into the Student Dashboard.
+
+Valid email addresses were accepted, while invalid email addresses were rejected before student registration.
+
+---
+
+## Overall Progress
+
+By completing Days 32 and 33, I strengthened my understanding of:
+
+- Form validation.
+- Regular expressions.
+- Reusable JavaScript functions.
+- Input handling.
+- Conditional logic.
+- Error handling.
+- Preventing invalid form submissions.
+
+**Next: Day 34 – Preventing Duplicate Student Registrations using JavaScript's `find()` method.**
+
 **Development principle:** Plan → Code → Test → Document → Commit → Push → Verify.
 ---
 
-**Development Record:** Day 30 completed.  
-**Next milestone:** Day 31 — Student Registration Interface.
+
