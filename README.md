@@ -1031,6 +1031,90 @@ The `.find()` method is useful for searching arrays of objects when checking whe
 
 **Next: Day 35 – Persistent Data Storage Using localStorage.**
 
+## Day 35 – Persistent Data Storage Using localStorage
+
+### Objective
+To make student records remain available after refreshing or reopening the Student Dashboard.
+
+### Concepts Learned
+- `localStorage`
+- `localStorage.setItem()`
+- `localStorage.getItem()`
+- `JSON.stringify()`
+- `JSON.parse()`
+- Persistent data storage
+- Reusable rendering functions
+
+### Implementation
+
+**1. Retrieve previously saved student records**
+
+```javascript
+let students = JSON.parse(localStorage.getItem("students")) || [];
+```
+
+This retrieves saved student records from localStorage and converts them back into a JavaScript array. If no records exist, it creates an empty array.
+
+**2. Save newly registered students**
+
+```javascript
+students.push(student);
+
+localStorage.setItem("students", JSON.stringify(students));
+```
+
+This adds a new student to the array and saves the updated array in localStorage.
+
+**3. Create a reusable rendering function**
+
+```javascript
+function renderStudents() {
+    studentList.innerHTML = students.map(function(student) {
+        return `
+            <div class="student-card">
+                <h3>${student.fullName}</h3>
+                <p>Email: ${student.email}</p>
+                <p>Registration Number: ${student.registrationNumber}</p>
+                <p>Department: ${student.department}</p>
+                <p>Academic Level: ${student.academicLevel}</p>
+            </div>
+        `;
+    }).join("");
+}
+```
+
+This function displays all student records as cards.
+
+**4. Render saved students when the page loads**
+
+```javascript
+renderStudents();
+```
+
+This ensures previously saved student records appear automatically when the dashboard opens.
+
+### Testing and Results
+
+| Test | Result |
+|---|---|
+| Register a new student | Passed |
+| Save student records in localStorage | Passed |
+| Refresh the webpage | Passed |
+| Previously registered cards remain visible | Passed |
+| Confirm `students` key in Local Storage | Passed |
+
+### What I Learned
+
+I learned how to store and retrieve student records using browser localStorage. I also learned how JSON.stringify() and JSON.parse() help convert between JavaScript data and JSON strings.
+
+I created a reusable `renderStudents()` function to display student records both after registration and when the webpage loads.
+
+### Day 35 Status
+**Completed successfully.**
+
+### Next Lesson
+Day 36 – Continue improving the Student Dashboard using persistent data storage.
+
 **Development principle:** Plan → Code → Test → Document → Commit → Push → Verify.
 ---
 
