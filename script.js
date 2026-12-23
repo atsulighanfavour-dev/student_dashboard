@@ -47,6 +47,15 @@ studentForm.addEventListener("submit", function(event) {
         alert("Please enter a valid registration number (e.g. FOC/26/000021).");
         return;
     }
+    
+    const existingStudent = students.find(function(student) {
+        return student.registrationNumber === registrationNumberInput.value.trim();
+    });
+
+    if (existingStudent) {
+        alert("This registration number is already registered.");
+        return;
+    }
 
   
 
