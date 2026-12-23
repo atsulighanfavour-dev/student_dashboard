@@ -970,6 +970,67 @@ By completing Days 32 and 33, I strengthened my understanding of:
 
 **Next: Day 34 – Preventing Duplicate Student Registrations using JavaScript's `find()` method.**
 
+## Day 34: Preventing Duplicate Student Registrations
+
+### Objective
+Implement duplicate registration prevention in the Student Dashboard to ensure that a registration number can only be used once.
+
+### Concepts Learned
+- JavaScript Array `.find()` method.
+- Searching arrays of objects.
+- Understanding `undefined`.
+- Conditional statements.
+- Duplicate record prevention.
+- Using `.trim()` to remove unnecessary whitespace.
+
+### Implementation
+
+Used the `.find()` method to check whether a registration number already exists in the students array.
+
+```javascript
+const existingStudent = students.find(function(student) {
+    return student.registrationNumber === registrationNumberInput.value.trim();
+});
+```
+
+Added a condition to prevent duplicate registrations:
+
+```javascript
+if (existingStudent) {
+    alert("This registration number is already registered.");
+    return;
+}
+```
+
+Stored the trimmed registration number in the student object:
+
+```javascript
+registrationNumber: registrationNumberInput.value.trim(),
+```
+
+### How It Works
+- `.find()` searches the students array for a matching registration number.
+- If a match exists, it returns the matching student object.
+- If no match exists, it returns `undefined`.
+- When an existing registration number is detected, an alert is displayed and the registration process stops.
+- New registration numbers are accepted.
+
+### Practical Testing
+
+| Test Case | Expected Result | Status |
+|---|---|---|
+| Register a new student | Accepted | Passed |
+| Register another student with the same registration number | Rejected | Passed |
+| Preserve the original student card | Remains visible | Passed |
+
+### Outcome
+Successfully implemented and tested duplicate registration prevention. The Student Dashboard now prevents multiple student records from being created with the same registration number.
+
+### Key Takeaway
+The `.find()` method is useful for searching arrays of objects when checking whether a particular record already exists.
+
+**Next: Day 35 – Persistent Data Storage Using localStorage.**
+
 **Development principle:** Plan → Code → Test → Document → Commit → Push → Verify.
 ---
 
