@@ -1,5 +1,6 @@
 const studentForm = document.getElementById("studentForm");
 const fullNameInput = document.getElementById("fullName");
+const emailInput = document.getElementById("email");
 const registrationNumberInput = document.getElementById("registrationNumber");
 const departmentInput = document.getElementById("department");
 const academicLevelInput = document.getElementById("academicLevel");
@@ -9,10 +10,50 @@ let students = [];
 
 studentForm.addEventListener("submit", function(event) {
     event.preventDefault();
-    
+
+    if (fullNameInput.value === "") {
+        alert("Please enter the student's full name.");
+        return;
+    }
+
+    if (emailInput.value === "") {
+        alert("Please enter the student's email.");
+        return;
+    }
+
+    if (registrationNumberInput.value === "") {
+        alert("Please enter the student's registration number.");
+        return;
+    }
+
+    if (departmentInput.value === "") {
+        alert("Please enter the student's department.");
+        return;
+    }
+
+    if (academicLevelInput.value === "") {
+        alert("Please enter the student's academic level.");
+        return;
+    }
+
+    if (!isValidEmail(emailInput.value.trim())) {
+        alert("Please enter a valid email address.");
+        return;
+    }
+
+    const registrationPattern = /^SDU\/\d{2}\/\d{6}$/;
+
+    if (!registrationPattern.test(registrationNumberInput.value.trim())) {
+        alert("Please enter a valid registration number (e.g. SDU/26/000021).");
+        return;
+    }
+
+  
+
     const student = {
         fullName: fullNameInput.value,
-        registrationNumber: registrationNumberInput.value,
+        email: emailInput.value.trim(),
+        registrationNumber: registrationNumberInput.value.trim(),
         department: departmentInput.value,
         academicLevel: academicLevelInput.value
     };
@@ -24,6 +65,7 @@ studentForm.addEventListener("submit", function(event) {
     return `
         <div class="student-card">
             <h3>${student.fullName}</h3>
+            <p>Email: ${student.email}</p>
             <p>Registration Number: ${student.registrationNumber}</p>
             <p>Department: ${student.department}</p>
             <p>Academic Level: ${student.academicLevel}</p>
@@ -33,6 +75,12 @@ studentForm.addEventListener("submit", function(event) {
     studentForm.reset();
     console.log("Form submitted successfully!");
 });
+
+function isValidEmail(email) {
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    return emailPattern.test(email);
+}
 
 
 
