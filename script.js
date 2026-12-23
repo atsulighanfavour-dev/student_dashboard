@@ -6,7 +6,7 @@ const departmentInput = document.getElementById("department");
 const academicLevelInput = document.getElementById("academicLevel");
 const studentList = document.getElementById("studentList");
 
-let students = [];
+let students = JSON.parse(localStorage.getItem("students")) || [];
 
 studentForm.addEventListener("submit", function(event) {
     event.preventDefault();
@@ -68,28 +68,35 @@ studentForm.addEventListener("submit", function(event) {
     };
 
     students.push(student);
+    localStorage.setItem("students", JSON.stringify(students));
     console.log(student);
 
-    studentList.innerHTML = students.map(function(student) {
-    return `
-        <div class="student-card">
-            <h3>${student.fullName}</h3>
-            <p>Email: ${student.email}</p>
-            <p>Registration Number: ${student.registrationNumber}</p>
-            <p>Department: ${student.department}</p>
-            <p>Academic Level: ${student.academicLevel}</p>
-        </div>
-    `;
-    }).join("");
+    renderStudents();
     studentForm.reset();
     console.log("Form submitted successfully!");
 });
+
+function renderStudents() {
+    studentList.innerHTML = students.map(function(student) {
+        return `
+            <div class="student-card">
+                <h3>${student.fullName}</h3>
+                <p>Email: ${student.email}</p>
+                <p>Registration Number: ${student.registrationNumber}</p>
+                <p>Department: ${student.department}</p>
+                <p>Academic Level: ${student.academicLevel}</p>
+            </div>
+        `;
+    }).join("");
+}
 
 function isValidEmail(email) {
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     return emailPattern.test(email);
 }
+
+renderStudents();
 
 
 
