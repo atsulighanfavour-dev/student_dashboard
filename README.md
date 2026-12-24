@@ -1115,6 +1115,203 @@ I created a reusable `renderStudents()` function to display student records both
 ### Next Lesson
 Day 35 – Continue improving the Student Dashboard using Search and Filter.
 
+
+# DAY 35 – STUDENT DASHBOARD: LIVE SEARCH
+
+
+## 1. Learning Objectives
+
+The objectives were to:
+
+1. Understand search and filtering.
+2. Create a search input in HTML.
+3. Style the search input using CSS.
+4. Connect the search input to JavaScript.
+5. Search student records dynamically.
+6. Display a message when no matching record exists.
+
+## 2. HTML Implementation
+
+Added a search field above the student records container.
+
+```html
+<div class="search-container">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search students by name..."
+    >
+</div>
+```
+
+**Technical concepts:**
+- `div`: Groups related HTML elements.
+- `input`: Accepts user input.
+- `id`: Identifies an element for JavaScript.
+- `placeholder`: Provides guidance to users.
+
+## 3. CSS Implementation
+
+Added styling to `style.css`.
+
+```css
+.search-container {
+    margin-bottom: 20px;
+}
+
+.search-container input {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-container input:focus {
+    border-color: #2563eb;
+}
+
+.search-container input::placeholder {
+    color: #94a3b8;
+}
+```
+
+**Technical concepts:**
+- `padding`: Creates internal spacing.
+- `border-radius`: Rounds the input corners.
+- `:focus`: Styles an element when focused.
+- `::placeholder`: Styles placeholder text.
+- `max-width`: Limits the maximum width.
+
+## 4. JavaScript Implementation
+
+### A. DOM selection
+
+```javascript
+const searchInput = document.getElementById("searchInput");
+```
+
+This selects the search input from the HTML document.
+
+### B. Search event listener
+
+```javascript
+searchInput.addEventListener("input", function() {
+    renderStudents();
+});
+```
+
+This listens for changes in the search field and calls the rendering function whenever the user types.
+
+### C. Updated rendering function
+
+```javascript
+function renderStudents() {
+    const searchTerm = searchInput.value.toLowerCase().trim();
+
+    const filteredStudents = students.filter(function(student) {
+        return student.fullName.toLowerCase().includes(searchTerm);
+    });
+
+    studentList.innerHTML = filteredStudents.map(function(student) {
+        return `
+            <div class="student-card">
+                <h3>${student.fullName}</h3>
+                <p>Email: ${student.email}</p>
+                <p>Registration Number: ${student.registrationNumber}</p>
+                <p>Department: ${student.department}</p>
+                <p>Academic Level: ${student.academicLevel}</p>
+            </div>
+        `;
+    }).join("");
+
+    if (filteredStudents.length === 0) {
+        studentList.innerHTML = "<p>No students found.</p>";
+    }
+}
+```
+
+## 5. Technical Concepts Learned
+
+| JavaScript concept | Explanation |
+|---|---|
+| `addEventListener()` | Listens for user interactions. |
+| `input` event | Detects changes as users type. |
+| `filter()` | Selects records matching a condition. |
+| `includes()` | Checks whether text contains another string. |
+| `toLowerCase()` | Converts text to lowercase. |
+| `trim()` | Removes surrounding whitespace. |
+| `length` | Returns the number of elements in an array. |
+| `map()` | Transforms array elements into displayed HTML. |
+| `join("")` | Combines the generated HTML strings. |
+
+**Important professional terminology:**
+
+- DOM manipulation
+- Event handling
+- Array filtering
+- Dynamic rendering
+- Case-insensitive search
+- Conditional rendering
+
+## 6. Practical Testing
+
+The following tests were performed.
+
+| Test | Expected result | Outcome |
+|---|---|---|
+| Search a student's full name | Matching student appears | Passed |
+| Search part of a name | Matching students appear | Passed |
+| Search using lowercase | Matching student appears | Passed |
+| Clear search field | All students reappear | Passed |
+| Search for nonexistent name | No students found | Passed |
+
+## 7. Project Integration
+
+The live-search feature works with the existing student data array.
+
+```javascript
+let students = JSON.parse(localStorage.getItem("students")) || [];
+```
+
+This retrieves previously saved student records from Local Storage.
+
+The search feature filters the existing array for display. It does not delete or modify the original student records.
+
+## 8. Current Project Status
+
+**Completed:**
+- Student registration interface.
+- Form validation.
+- Email validation.
+- Registration number validation.
+- Duplicate registration prevention.
+- Student record rendering.
+- Local Storage integration.
+- Live search by student name.
+- Empty search-results message.
+
+**Not yet implemented:**
+- Department filtering.
+- Academic-level filtering.
+
+## 9. Day 35 Learning Outcome
+
+By completing this exercise, I gained practical experience building a live-search feature using vanilla JavaScript.
+
+I learned how to connect HTML input elements to JavaScript event listeners, filter an array of student objects, and dynamically update the DOM without refreshing the webpage.
+
+## 10. Next Learning Milestone
+
+Continue developing the SDU Student Dashboard by implementing additional JavaScript functionality, improving data management, and following professional development practices.
+
+**Development workflow:**
+
+Plan → Code → Test → Document → Git Stage → Commit → Push → Verify.
+
+
 **Development principle:** Plan → Code → Test → Document → Commit → Push → Verify.
 ---
 
