@@ -6,8 +6,18 @@ const departmentInput = document.getElementById("department");
 const academicLevelInput = document.getElementById("academicLevel");
 const studentList = document.getElementById("studentList");
 const searchInput = document.getElementById("searchInput");
+const departmentFilter = document.getElementById("departmentFilter");
+const levelFilter = document.getElementById("levelFilter");
 
 searchInput.addEventListener("input", function() {
+    renderStudents();
+});
+
+departmentFilter.addEventListener("change", function() {
+    renderStudents();
+});
+
+levelFilter.addEventListener("change", function() {
     renderStudents();
 });
 
@@ -83,9 +93,23 @@ studentForm.addEventListener("submit", function(event) {
 
 function renderStudents() {
     const searchTerm = searchInput.value.toLowerCase().trim();
+    const selectedDepartment = departmentFilter.value;
+    const selectedLevel = levelFilter.value;
 
     const filteredStudents = students.filter(function(student) {
-        return student.fullName.toLowerCase().includes(searchTerm);
+        const matchesName = student.fullName
+            .toLowerCase()
+            .includes(searchTerm);
+
+        const matchesDepartment =
+            selectedDepartment === "" ||
+            student.department === selectedDepartment;
+
+        const matchesLevel =
+            selectedLevel === "" ||
+            student.academicLevel === selectedLevel;
+
+        return matchesName && matchesDepartment && matchesLevel;
     });
     
     studentList.innerHTML = filteredStudents.map(function(student) {

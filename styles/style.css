@@ -141,7 +141,7 @@ main {
     margin-top: 10px;
 }
 
-.search-container input {
+.search-container input, select {
     width: 100%;
     max-width: 400px;
     padding: 12px 15px;
@@ -157,6 +157,15 @@ main {
 
 .search-container input::placeholder {
     color: #94a3b8;
+}
+
+.search-container select {
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.search-container select:focus {
+    border-color: #2563eb;
 }
 
 

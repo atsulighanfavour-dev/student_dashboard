@@ -1,13 +1,13 @@
 # student_dashboard
 This is my first structured practical project where i would be programming advance javaScript. 
 
-# SDU Student Data Dashboard
+# SDU Computing Student Data Dashboard
 
 A student management dashboard built with **HTML, CSS, and Vanilla JavaScript** for Southern Delta University (SDU), Ozoro.
 
 ## Project Overview
 
-The SDU Student Data Dashboard is a beginner-friendly frontend development project designed to organize and manage student information.
+The SDU Computing Student Data Dashboard is a beginner-friendly frontend development project designed to organize and manage student information.
 
 The project focuses on applying fundamental JavaScript concepts to a practical student management system.
 
@@ -86,7 +86,7 @@ This project is being developed incrementally as part of my frontend engineering
 
 ## Development Documentation
 
-**Project:** SDU Student Data Dashboard  
+**Project:** SDU Computing Student Data Dashboard  
 **Institution:** Southern Delta University (SDU), Ozoro  
 **Development Approach:** Frontend Development  
 **Status:** In Development
@@ -1307,9 +1307,106 @@ I learned how to connect HTML input elements to JavaScript event listeners, filt
 
 Continue developing the SDU Student Dashboard by implementing additional JavaScript functionality, improving data management, and following professional development practices.
 
-**Development workflow:**
 
-Plan → Code → Test → Document → Git Stage → Commit → Push → Verify.
+# DAY 36 – STUDENT DASHBOARD: COMBINED FILTERING
+
+**Project:** Southern Delta University (SDU) Student Dashboard  
+**Technology:** HTML, CSS and Vanilla JavaScript  
+**Topic:** Array Filtering and Data Management
+
+## 1. Learning Objectives
+
+The objectives were to:
+
+1. Understand JavaScript array filtering.
+2. Filter students by department.
+3. Filter students by academic level.
+4. Combine multiple filtering conditions.
+5. Integrate filtering with live search.
+6. Update displayed records dynamically.
+
+## 2. HTML Implementation
+
+Added a department dropdown:
+
+```html
+<select id="departmentFilter">
+    <option value="">All Departments</option>
+    <option value="Information Systems">Information Systems</option>
+    <option value="Computer Science">Computer Science</option>
+    <option value="Mathematics">Mathematics</option>
+</select>
+```
+
+Added an academic-level dropdown:
+
+```html
+<select id="levelFilter">
+    <option value="">All Levels</option>
+    <option value="100">100 Level</option>
+    <option value="200">200 Level</option>
+    <option value="300">300 Level</option>
+    <option value="400">400 Level</option>
+</select>
+```
+
+## 3. CSS Implementation
+
+Styled the dropdown controls using:
+
+```css
+
+.search-container input select {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    background-color: white;
+    color: #1e293b;
+    outline: none;
+}
+
+.search-container select {
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.search-container select:focus {
+    border-color: #2563eb;
+}
+```
+
+## 4. JavaScript Implementation
+
+### A. DOM Selection
+
+Selected the department and academic-level dropdowns:
+
+```javascript
+const departmentFilter = document.getElementById("departmentFilter");
+const levelFilter = document.getElementById("levelFilter");
+```
+
+### B. Retrieve Selected Values
+
+Inside the `renderStudents()` function:
+
+```javascript
+const selectedDepartment = departmentFilter.value;
+const selectedLevel = levelFilter.value;
+```
+
+### C. Combined Filtering
+
+The filtering logic uses the existing student array:
+
+```javascript
+const filteredStudents = students.filter(function(student) {
+    const
+
+**Development workflow:**
 
 
 **Development principle:** Plan → Code → Test → Document → Commit → Push → Verify.
