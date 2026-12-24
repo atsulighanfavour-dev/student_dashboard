@@ -132,6 +132,33 @@ main {
     color: #475569;
 }
 
+.search-students {
+    margin-top: 20px;
+}
+
+.search-container {
+    margin-bottom: 20px;
+    margin-top: 10px;
+}
+
+.search-container input {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-container input:focus {
+    border-color: #2563eb;
+}
+
+.search-container input::placeholder {
+    color: #94a3b8;
+}
+
 
 /* Responsive dashboard layout */
 @media (max-width: 768px) {

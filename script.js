@@ -5,6 +5,11 @@ const registrationNumberInput = document.getElementById("registrationNumber");
 const departmentInput = document.getElementById("department");
 const academicLevelInput = document.getElementById("academicLevel");
 const studentList = document.getElementById("studentList");
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("input", function() {
+    renderStudents();
+});
 
 let students = JSON.parse(localStorage.getItem("students")) || [];
 
@@ -77,7 +82,13 @@ studentForm.addEventListener("submit", function(event) {
 });
 
 function renderStudents() {
-    studentList.innerHTML = students.map(function(student) {
+    const searchTerm = searchInput.value.toLowerCase().trim();
+
+    const filteredStudents = students.filter(function(student) {
+        return student.fullName.toLowerCase().includes(searchTerm);
+    });
+    
+    studentList.innerHTML = filteredStudents.map(function(student) {
         return `
             <div class="student-card">
                 <h3>${student.fullName}</h3>
@@ -88,6 +99,10 @@ function renderStudents() {
             </div>
         `;
     }).join("");
+
+    if (filteredStudents.length === 0) {
+    studentList.innerHTML = "<p>No students found.</p>";
+    }  
 }
 
 function isValidEmail(email) {

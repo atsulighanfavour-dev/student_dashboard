@@ -968,9 +968,9 @@ By completing Days 32 and 33, I strengthened my understanding of:
 - Error handling.
 - Preventing invalid form submissions.
 
-**Next: Day 34 – Preventing Duplicate Student Registrations using JavaScript's `find()` method.**
+**Next: Day 33 – Preventing Duplicate Student Registrations using JavaScript's `find()` method.**
 
-## Day 34: Preventing Duplicate Student Registrations
+## Day 33: Preventing Duplicate Student Registrations
 
 ### Objective
 Implement duplicate registration prevention in the Student Dashboard to ensure that a registration number can only be used once.
@@ -1029,9 +1029,9 @@ Successfully implemented and tested duplicate registration prevention. The Stude
 ### Key Takeaway
 The `.find()` method is useful for searching arrays of objects when checking whether a particular record already exists.
 
-**Next: Day 35 – Persistent Data Storage Using localStorage.**
+**Next: Day 34 – Persistent Data Storage Using localStorage.**
 
-## Day 35 – Persistent Data Storage Using localStorage
+## Day 34 – Persistent Data Storage Using localStorage
 
 ### Objective
 To make student records remain available after refreshing or reopening the Student Dashboard.
@@ -1109,11 +1109,11 @@ I learned how to store and retrieve student records using browser localStorage. 
 
 I created a reusable `renderStudents()` function to display student records both after registration and when the webpage loads.
 
-### Day 35 Status
+### Day 34 Status
 **Completed successfully.**
 
 ### Next Lesson
-Day 36 – Continue improving the Student Dashboard using persistent data storage.
+Day 35 – Continue improving the Student Dashboard using Search and Filter.
 
 **Development principle:** Plan → Code → Test → Document → Commit → Push → Verify.
 ---
